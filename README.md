@@ -6,6 +6,24 @@ This repository currently stores its project materials in [cryptography-key-mana
 
 The project is packaged as a ZIP archive. Individual source files and supporting materials are not yet browsable from the repository root, so this README does not claim specific algorithms, implementations, or test results.
 
+## Inspect the archive locally
+
+**Linux / macOS**
+```bash
+unzip -l cryptography-key-management-secure-auth.zip
+mkdir -p extracted-project
+unzip -q cryptography-key-management-secure-auth.zip -d extracted-project
+find extracted-project -maxdepth 4 -type f -print
+```
+
+**Windows PowerShell**
+```powershell
+Expand-Archive -LiteralPath .\cryptography-key-management-secure-auth.zip -DestinationPath .\extracted-project
+Get-ChildItem .\extracted-project -Recurse -File
+```
+
+Inspect the files before executing scripts or installing dependencies. In particular, check for hard-coded secrets, private keys, weak random-number generation, custom cryptographic primitives, and unsafe key storage. Do not publish private keys, credentials, or real user data.
+
 ## Recommended review and publication steps
 
 Before presenting this as an implementation project:
